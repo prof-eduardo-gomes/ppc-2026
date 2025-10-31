@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Transição ADS - IFSC Canoinhas</title>
+    <!-- Importação do TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importação da fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos personalizados e para a fonte */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* <-- Cor de fundo aplicada diretamente */
+        }
+
+        /* Rolagem suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Definindo as cores personalizadas do IFSC no Tailwind */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ifsc-green': '#006633',
+                        'ifsc-gray': '#5A5A5A',
+                        'ifsc-light-green': '#e6f0eb', // Usado no hover
+                        'ifsc-page-bg': '#f0fdf4',   // O 'green-50' usado no thead
+                    }
+                }
+            }
+        }
+
+        /* Estilo para a barra de rolagem */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006633;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #004d26;
+        }
+    </style>
+</head>
+<body class="text-ifsc-gray"> <!-- <-- Classe 'bg-ifsc-page-bg' removida daqui -->
+
+    <!-- Cabeçalho e Menu Superior Fixo -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo do IFSC -->
+            <a href="#" class="flex items-center gap-3">
+                <img src="https://sites.joinville.ifsc.edu.br/agendamentos/images/img-02.png" alt="Logo IFSC" class="h-10">
+                <span class="text-lg md:text-xl font-semibold text-ifsc-green hidden md:block">
+                    ADS Canoinhas
+                </span>
+            </a>
+            
+            <!-- Menu de Navegação -->
+            <nav class="hidden lg:flex space-x-2">
+                <a href="#nova-grade" class="px-3 py-2 rounded-md text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green transition-colors">Nova Grade (PPC 2026)</a>
+                <a href="#turma-1" class="px-3 py-2 rounded-md text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green transition-colors">Transição Turma 1 (M2)</a>
+                <a href="#turma-2" class="px-3 py-2 rounded-md text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green transition-colors">Transição Turma 2 (M4)</a>
+                <a href="#analise" class="px-3 py-2 rounded-md text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green transition-colors">Análise do Plano</a>
+            </nav>
+
+            <!-- Menu Mobile (Hamburguer) -->
+            <div class="lg:hidden">
+                <button id="menu-btn" class="text-ifsc-green focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile (Dropdown) -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white shadow-lg">
+            <a href="#nova-grade" class="block px-4 py-3 text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green">Nova Grade (PPC 2026)</a>
+            <a href="#turma-1" class="block px-4 py-3 text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green">Transição Turma 1 (M2)</a>
+            <a href="#turma-2" class="block px-4 py-3 text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green">Transição Turma 2 (M4)</a>
+            <a href="#analise" class="block px-4 py-3 text-sm font-medium text-ifsc-gray hover:bg-ifsc-light-green hover:text-ifsc-green">Análise do Plano</a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="text-center mb-12 pt-8 md:pt-16">
+            <h1 class="text-3xl md:text-5xl font-bold text-ifsc-green mb-4">
+                Plano de Transição PPC 2020 ➔ 2026
+            </h1>
+            <p class="text-xl md:text-2xl text-ifsc-gray font-light">
+                Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
+            </p>
+            <p class="text-lg md:text-xl text-ifsc-gray font-light">
+                IFSC Câmpus Canoinhas
+            </p>
+        </section>
+
+        <!-- Seções de Conteúdo -->
+        <div class="space-y-12">
+
+            <!-- Seção 1: Nova Grade Curricular (PPC 2026) -->
+            <section id="nova-grade" class="bg-white p-6 md:p-8 rounded-lg shadow-md scroll-mt-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-ifsc-green mb-6">1. Nova Grade Curricular (PPC 2026)</h2>
+                <p class="mb-6">A estrutura curricular do PPC 2026, para a qual os alunos serão migrados, é a seguinte:</p>
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="w-full min-w-max divide-y divide-gray-200">
+                        <thead class="bg-green-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Semestre</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Componente Curricular</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Pré-requisito</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH Total</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH EaD</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                            <!-- Semestre 1 -->
+                            <tr>
+                                <td class="px-4 py-3 font-semibold" rowspan="6">S1</td>
+                                <td class="px-4 py-3">Arquitetura e organização de computadores</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Engenharia de Requisitos</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Fundamentos de sistemas de informação</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Introdução à programação</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Matemática aplicada</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Metodologia do Ensino a Distância</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- Semestre 2 -->
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3 font-semibold" rowspan="6">S2</td>
+                                <td class="px-4 py-3">Algoritmos e Estrutura de Dados I</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Análise de sistemas</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Banco de dados I</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Eletiva I</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Inglês instrumental</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Probabilidade e Estatística</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- Semestre 3 -->
+                            <tr>
+                                <td class="px-4 py-3 font-semibold" rowspan="6">S3</td>
+                                <td class="px-4 py-3">Banco de dados II</td>
+                                <td class="px-4 py-3">Banco de dados I</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Eletiva II</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Informática, ética e sociedade</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Programação orientada a objetos</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">15</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Programação para Internet I</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Redes de Computadores</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- Semestre 4 -->
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3 font-semibold" rowspan="5">S4</td>
+                                <td class="px-4 py-3">Atividade de Extensão I</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Comunicação técnica</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">10</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Eletiva III</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Interface e Experiência do Usuário</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Programação para Internet II</td>
+                                <td class="px-4 py-3">Prog. p/ Internet I</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- Semestre 5 -->
+                            <tr>
+                                <td class="px-4 py-3 font-semibold" rowspan="5">S5</td>
+                                <td class="px-4 py-3">Atividade de Extensão II</td>
+                                <td class="px-4 py-3">Ativ. de Extensão I</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Eletiva IV</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Empreendedorismo e Inovação</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">15</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Programação para Dispositivos Móveis</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Programação para Internet III</td>
+                                <td class="px-4 py-3">Prog. p/ Internet II</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- Semestre 6 -->
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3 font-semibold" rowspan="6">S6</td>
+                                <td class="px-4 py-3">Atividade de Extensão III</td>
+                                <td class="px-4 py-3">Ativ. de Extensão II</td>
+                                <td class="px-4 py-3 text-center">80</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Desenvolvimento de Sistemas</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Eletiva V</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Implantação e Manutenção de Software</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">40</td>
+                                <td class="px-4 py-3 text-center">40</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Sistemas operacionais</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Teste de software</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- Total -->
+                            <tr class="bg-white">
+                                <td class="px-4 py-4 font-bold text-ifsc-green" colspan="3">Total</td>
+                                <td class="px-4 py-4 text-center font-bold text-ifsc-green">2000</td>
+                                <td class="px-4 py-4 text-center font-bold text-ifsc-green">600</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tabela de Eletivas Inserida Abaixo -->
+                <h3 class="text-xl md:text-2xl font-bold text-ifsc-green mt-10 mb-6">1.1. Matriz de Unidades Curriculares Eletivas (PPC 2026)</h3>
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="w-full min-w-max divide-y divide-gray-200">
+                        <thead class="bg-green-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Componente Curricular</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Pré-requisito</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH Total</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH EaD</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH Extensão</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr>
+                                <td class="px-4 py-3">Algoritmos e Estrutura de Dados II</td>
+                                <td class="px-4 py-3">Algoritmos e Estrutura de Dados I</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Direitos Humanos e Tecnologia da Informação</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Gerência de Projetos</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Introdução à Análise de Dados</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Introdução à Aprendizagem de Máquina</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Introdução à Computação Evolucionária</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Introdução à Inteligência artificial</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Introdução à Internet das Coisas</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Introdução ao Desenvolvimento de Jogos</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Libras</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Padrões de Projetos</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Processamento Digital de Imagens: Uma Abordagem Prática</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Relações Étnico-Raciais para a Formação Técnica e Profissional</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Responsabilidade Socioambiental das Organizações</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Segurança da informação</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Sistemas Distribuídos</td>
+                                <td class_px="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Tópicos em Container: Isolando as aplicações</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-4 py-3">Tópicos Especiais em Informática</td>
+                                <td class="px-4 py-3">Não há</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Fim da Tabela de Eletivas -->
+
+            </section>
+            
+            <!-- Seção 2: Transição Turma 1 (Módulo 2 -> Semestre 3) -->
+            <section id="turma-1" class="bg-white p-6 md:p-8 rounded-lg shadow-md scroll-mt-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-ifsc-green mb-6">2. Plano de Transição - Turma 1 (Módulo 2 ➔ Semestre 3)</h2>
+                <p class="mb-6">Alunos que concluíram os Módulos 1 e 2 do PPC 2020 ingressarão no Semestre 3 do PPC 2026.</p>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">2.1. Disciplinas Cursadas (M1 e M2 / PPC 2020) e Validadas (PPC 2026)</h3>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700 mb-6">
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Arquitetura e org. de computadores</code> (M1/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Arquitetura...</code> (S1/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Introdução à programação</code> (M1/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Introdução à programação</code> (S1/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Informática, ética e sociedade</code> (M1/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Informática, ética e sociedade</code> (S3/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Matemática aplicada</code> (M1/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Matemática aplicada</code> (S1/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Fundamentos de sistemas de informação</code> (M1/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Fundamentos de sistemas de informação</code> (S1/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Inglês instrumental</code> (M2/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Inglês instrumental</code> (S2/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Algoritmos e Estrutura de Dados</code> (M2/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Algoritmos e Estrutura de Dados I</code> (S2/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Engenharia de Requisitos</code> (M2/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Engenharia de Requisitos</code> (S1/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Banco de dados I</code> (M2/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Banco de dados I</code> (S2/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Optativa I (EaD)</code> (M2/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Eletiva I</code> (S2/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Probabilidade e Estatística</code> (M2/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Probabilidade e Estatística</code> (S2/2026)</li>
+                </ol>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">2.2. Disciplinas Faltantes para Conclusão (Turma 1)</h3>
+                <p class="mb-4">Os alunos ingressarão no Semestre 3, mas precisarão cursar as seguintes disciplinas (incluindo pendências dos semestres anteriores) para integralizar o currículo do PPC 2026:</p>
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="w-full min-w-max divide-y divide-gray-200">
+                        <thead class="bg-green-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Semestre (PPC 2026)</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Componente Curricular</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH Total</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH EaD</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr>
+                                <td class="px-4 py-3 font-semibold">S1 (Pendência)</td>
+                                <td class="px-4 py-3">Metodologia do Ensino a Distância</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold">S2 (Pendência)</td>
+                                <td class="px-4 py-3">Análise de sistemas</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <!-- S3 -->
+                            <tr><td class="px-4 py-3 font-semibold bg-gray-50" rowspan="5">S3</td>
+                                <td class="px-4 py-3 bg-gray-50">Banco de dados II</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Eletiva II</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Programação orientada a objetos</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">15</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Programação para Internet I</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Redes de Computadores</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <!-- S4 -->
+                            <tr><td class="px-4 py-3 font-semibold" rowspan="5">S4</td>
+                                <td class="px-4 py-3">Atividade de Extensão I</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Comunicação técnica</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">10</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Eletiva III</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Interface e Experiência do Usuário</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Programação para Internet II</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- S5 -->
+                            <tr><td class="px-4 py-3 font-semibold bg-gray-50" rowspan="5">S5</td>
+                                <td class="px-4 py-3 bg-gray-50">Atividade de Extensão II</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Eletiva IV</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Empreendedorismo e Inovação</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">15</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Programação para Dispositivos Móveis</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Programação para Internet III</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <!-- S6 -->
+                            <tr><td class="px-4 py-3 font-semibold" rowspan="6">S6</td>
+                                <td class="px-4 py-3">Atividade de Extensão III</td>
+                                <td class="px-4 py-3 text-center">80</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Desenvolvimento de Sistemas</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Eletiva V</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Implantação e Manutenção de Software</td>
+                                <td class="px-4 py-3 text-center">40</td>
+                                <td class="px-4 py-3 text-center">40</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Sistemas operacionais</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Teste de software</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Seção 3: Transição Turma 2 (Módulo 4 -> Semestre 5) -->
+            <section id="turma-2" class="bg-white p-6 md:p-8 rounded-lg shadow-md scroll-mt-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-ifsc-green mb-6">3. Plano de Transição - Turma 2 (Módulo 4 ➔ Semestre 5)</h2>
+                <p class="mb-6">Alunos que concluíram os Módulos 1, 2, 3 e 4 do PPC 2020 ingressarão no Semestre 5 do PPC 2026.</p>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">3.1. Disciplinas Cursadas (M1 a M4 / PPC 2020) e Validadas (PPC 2026)</h3>
+                <p class="mb-4">Esta turma valida todas as 11 disciplinas da Turma 1, mais as seguintes:</p>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700 mb-6" start="12">
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Programação orientada a objetos</code> (M3/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Programação orientada a objetos</code> (S3/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Análise de sistemas</code> (M3/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Análise de sistemas</code> (S2/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Programação para Internet I</code> (M3/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Programação para Internet I</code> (S3/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Banco de dados II</code> (M3/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Banco de dados II</code> (S3/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Desenvolvimento de Sistemas</code> (M3/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Desenvolvimento de Sistemas</code> (S6/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Sistemas operacionais</code> (M4/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Sistemas operacionais</code> (S6/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Programação para Internet II</code> (M4/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Programação para Internet II</code> (S4/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Atividade de Extensão I</code> (M4/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Atividade de Extensão I</code> (S4/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Comunicação técnica</code> (M4/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Comunicação técnica</code> (S4/2026)</li>
+                    <li><code class="text-sm bg-gray-100 p-1 rounded">Padrões de Projetos</code> (M4/2020) -> <strong>Valida</strong> <code class="text-sm bg-gray-100 p-1 rounded">Eletiva II</code> (S3/2026) <span class="italic text-xs">(Conforme instrução)</span></li>
+                </ol>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">3.2. Disciplinas Faltantes para Conclusão (Turma 2)</h3>
+                <p class="mb-4">Os alunos ingressarão no Semestre 5, mas precisarão cursar as seguintes disciplinas (incluindo pendências dos semestres anteriores) para integralizar o currículo do PPC 2026:</p>
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="w-full min-w-max divide-y divide-gray-200">
+                        <thead class="bg-green-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Semestre (PPC 2026)</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-ifsc-green uppercase tracking-wider">Componente Curricular</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH Total</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-ifsc-green uppercase tracking-wider">CH EaD</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr>
+                                <td class="px-4 py-3 font-semibold">S1 (Pendência)</td>
+                                <td class="px-4 py-3">Metodologia do Ensino a Distância</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold">S3 (Pendência)</td>
+                                <td class="px-4 py-3">Redes de Computadores</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold" rowspan="2">S4 (Pendência)</td>
+                                <td class="px-4 py-3">Eletiva III</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Interface e Experiência do Usuário</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                            <!-- S5 -->
+                            <tr><td class="px-4 py-3 font-semibold bg-gray-50" rowspan="5">S5</td>
+                                <td class="px-4 py-3 bg-gray-50">Atividade de Extensão II</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Eletiva IV</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Empreendedorismo e Inovação</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">15</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Programação para Dispositivos Móveis</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <tr><td class="px-4 py-3 bg-gray-50">Programação para Internet III</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">60</td>
+                                <td class="px-4 py-3 text-center bg-gray-50">0</td>
+                            </tr>
+                            <!-- S6 -->
+                            <tr><td class="px-4 py-3 font-semibold" rowspan="4">S6</td>
+                                <td class="px-4 py-3">Atividade de Extensão III</td>
+                                <td class="px-4 py-3 text-center">80</td>
+                                <td class="px-4 py-3 text-center">20</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Eletiva V</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Implantação e Manutenção de Software</td>
+                                <td class="px-4 py-3 text-center">40</td>
+                                <td class="px-4 py-3 text-center">40</td>
+                            </tr>
+                            <tr><td class="px-4 py-3">Teste de software</td>
+                                <td class="px-4 py-3 text-center">60</td>
+                                <td class="px-4 py-3 text-center">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Seção 4: Análise do Plano de Transição -->
+            <section id="analise" class="bg-white p-6 md:p-8 rounded-lg shadow-md scroll-mt-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-ifsc-green mb-6">4. Análise do Plano de Transição</h2>
+                <p class="mb-6">A migração para o PPC 2026 introduz mudanças significativas na estrutura do curso. Abaixo está uma análise individualizada das vantagens e desvantagens para cada turma no processo de transição.</p>
+
+                <!-- Análise da Turma 1 -->
+                <div class="mb-10">
+                    <h3 class="text-xl md:text-2xl font-bold text-ifsc-green mb-4 border-b border-green-200 pb-2">4.1. Análise - Turma 1 (Módulo 2 ➔ Semestre 3)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Vantagens Turma 1 -->
+                        <div class="border border-green-200 bg-green-50/50 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold text-ifsc-green mb-3 flex items-center">
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Vantagens (Turma 1)
+                            </h4>
+                            <ul class="list-disc list-inside space-y-3 pl-4 text-gray-700">
+                                <li><strong class="font-semibold text-gray-800">Alinhamento Rápido:</strong> A turma se alinha ao fluxo do novo PPC já no 3º semestre, facilitando o planejamento futuro.</li>
+                                <li><strong class="font-semibold text-gray-800">Validação Completa:</strong> Valida 11 UCs, "limpando" quase totalmente os S1 e S2 da nova grade (exceto pendências).</li>
+                                <li><strong class="font-semibold text-gray-800">Mais Flexibilidade:</strong> O novo PPC oferece 5 Eletivas (300h) contra 2 Optativas (120h) do PPC 2020.</li>
+                                <li><strong class="font-semibold text-gray-800">Currículo Modernizado:</strong> Os alunos se formarão com um currículo mais recente.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Desvantagens Turma 1 -->
+                        <div class="border border-red-200 bg-red-50/50 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold text-red-700 mb-3 flex items-center">
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                Desvantagens e Atenção (Turma 1)
+                            </h4>
+                            <ul class="list-disc list-inside space-y-3 pl-4 text-gray-700">
+                                <li><strong class="font-semibold text-gray-800">Pendências Imediatas:</strong> Necessidade de cursar `Metodologia EaD` (S1) e `Análise de Sistemas` (S2).</li>
+                                <li><strong class="font-semibold text-gray-800">Adaptação ao EaD:</strong> A pendência de `Análise de Sistemas` (S2) possui 60h EaD, exigindo adaptação dos alunos.</li>
+                                <li><strong class="font-semibold text-gray-800">Gestão de Matrícula:</strong> A coordenação precisará de atenção para alocar as pendências sem sobrecarregar os alunos nos semestres 3 e 4.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análise da Turma 2 -->
+                <div>
+                    <h3 class="text-xl md:text-2xl font-bold text-ifsc-green mb-4 border-b border-green-200 pb-2">4.2. Análise - Turma 2 (Módulo 4 ➔ Semestre 5)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Vantagens Turma 2 -->
+                        <div class="border border-green-200 bg-green-50/50 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold text-ifsc-green mb-3 flex items-center">
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Vantagens (Turma 2)
+                            </h4>
+                            <ul class="list-disc list-inside space-y-3 pl-4 text-gray-700">
+                                <li><strong class="font-semibold text-gray-800">Validação Estratégica:</strong> A equivalência de `Padrões de Projetos` (M4/2020) por `Eletiva II` (S3/2026) é altamente vantajosa.</li>
+                                <li><strong class="font-semibold text-gray-800">Foco na Conclusão:</strong> A turma entra no S5 com poucas pendências, focando nos dois últimos semestres do curso.</li>
+                                <li><strong class="font-semibold text-gray-800">Disciplinas Relevantes:</strong> Ganha a obrigatoriedade de cursar `Programação para Internet III` e `Implantação e Manutenção`, UCs modernas.</li>
+                                <li><strong class="font-semibold text-gray-800">"Troca" de Obrigatórias:</strong> Deixa de cursar `Sistemas Distribuídos` e `Segurança da Informação` (obrigatórias no PPC 2020) e pode escolhê-las (ou não) como Eletivas.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Desvantagens Turma 2 -->
+                        <div class="border border-red-200 bg-red-50/50 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold text-red-700 mb-3 flex items-center">
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                Desvantagens e Atenção (Turma 2)
+                            </h4>
+                            <ul class="list-disc list-inside space-y-3 pl-4 text-gray-700">
+                                <li><strong class="font-semibold text-gray-800">Pendências "Fora de Fase":</strong> Terá que cursar UCs de semestres anteriores (`Redes`, `Interface e UX`, `Eletiva III`) enquanto está no S5/S6.</li>
+                                <li><strong class="font-semibold text-gray-800">Gestão de 4 Pendências:</strong> Será preciso encaixar 4 UCs (Metodologia, Redes, Eletiva III, Interface) nos dois últimos semestres.</li>
+                                <li><strong class="font-semibold text-gray-800">UCs "Perdidas":</strong> No PPC 2020, esta turma cursaria `Teste de Software` e `Redes` no S5. Agora, `Redes` vira pendência (S3) e `Teste` só aparece no S6.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-ifsc-green text-white mt-16">
+        <div class="container mx-auto px-4 py-8 text-center text-sm">
+            IFSC - Instituto Federal de Santa Catarina | Câmpus Canoinhas
+        </div>
+    </footer>
+
+    <!-- Script para navegação mobile -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        // Toggle do menu mobile
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar o menu mobile ao clicar em um link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
